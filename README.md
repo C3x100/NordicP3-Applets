@@ -1,0 +1,39 @@
+# NordicP3 TCM Dump
+
+A small Windows program that reads the automatic gearbox module (the TF-80SC TCM) of a Volvo P3 car (S80, V70,
+XC70, XC60, S60 or V60) and saves it as a submission, so support for that gearbox software can be
+added to NordicP3. **It only reads: nothing in the car is changed.** It has no write or erase code in it at all.
+
+## Download
+
+[**NordicP3-TcmDump.exe**](https://github.com/C3x100/NordicP3-TCM-Applet/raw/main/NordicP3-TcmDump.exe) (about 65 MB).
+It's one self-contained file: no install, nothing else to download. The version shows in the window's header.
+
+## You need
+
+- A Windows PC.
+- A J2534 interface (DiCE, Mongoose or similar) with its driver installed.
+- Engine off, ignition on. A battery charger connected if you have one.
+
+## How to use it
+
+1. Plug the interface into the car's OBD socket and into the PC.
+2. Double-click `NordicP3-TcmDump.exe`. If Windows warns about an unrecognised app, click **More info**, then
+   **Run anyway**.
+3. Click **Connect**. Your VIN and the gearbox module's numbers appear.
+4. Under **Your Car**, pick or type your model and engine.
+5. Click **Read TCM** and wait (about a minute). Don't unplug anything until it says it's done.
+6. Click **Save Submission**. A zip file appears on your Desktop. Upload it on the submissions page (the program
+   offers to open it for you): https://nordcarolina.com/nordicp3-submissions
+
+If the read doesn't work, save the submission anyway: the module's numbers alone help.
+
+## What a submission holds
+
+The TCM's memory (`tcm.bin`), a `submission.json` with the VIN, model year, model and engine you chose, the module
+numbers read from the ECM, TCM and CEM and the image's checksums, and the program's log. It holds your VIN, so send
+it only through the submissions page.
+
+## Updates
+
+The exe here is replaced whenever the program changes; the commit history says which version each one is.
