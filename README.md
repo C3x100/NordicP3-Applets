@@ -6,7 +6,8 @@ added to NordicP3. **It only reads: nothing in the car is changed.** It has no w
 
 ## Download
 
-[**NordicP3Companion.exe**](https://github.com/C3x100/NordicP3-Applets/raw/main/NordicP3Companion.exe) (about 65 MB).
+[**NordicP3Companion.exe**](https://github.com/C3x100/NordicP3-Applets/releases/latest/download/NordicP3Companion.exe) (about 65 MB),
+from the [latest release](https://github.com/C3x100/NordicP3-Applets/releases/latest), which also has a zip with a short how-to.
 It's one self-contained file: no install, nothing else to download. The version shows in the window's header.
 
 ## You need
