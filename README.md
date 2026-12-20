@@ -1,12 +1,12 @@
-# NordicP3 TCM Dump
+# NordicP3 Companion
 
-A small Windows program that reads the automatic gearbox module (the TF-80SC TCM) of a Volvo P3 car (S80, V70,
-XC70, XC60, S60 or V60) and saves it as a submission, so support for that gearbox software can be
+A small Windows program that reads the automatic gearbox module (the TF-80SC TCM) and the instrument cluster of a
+Volvo P3 car (S80, V70, XC70, XC60, S60 or V60) and saves them as a submission, so support for that software can be
 added to NordicP3. **It only reads: nothing in the car is changed.** It has no write or erase code in it at all.
 
 ## Download
 
-[**NordicP3-TcmDump.exe**](https://github.com/C3x100/NordicP3-Applets/raw/main/NordicP3-TcmDump.exe) (about 65 MB).
+[**NordicP3Companion.exe**](https://github.com/C3x100/NordicP3-Applets/raw/main/NordicP3Companion.exe) (about 65 MB).
 It's one self-contained file: no install, nothing else to download. The version shows in the window's header.
 
 ## You need
@@ -18,11 +18,13 @@ It's one self-contained file: no install, nothing else to download. The version 
 ## How to use it
 
 1. Plug the interface into the car's OBD socket and into the PC.
-2. Double-click `NordicP3-TcmDump.exe`. If Windows warns about an unrecognised app, click **More info**, then
+2. Double-click `NordicP3Companion.exe`. If Windows warns about an unrecognised app, click **More info**, then
    **Run anyway**.
 3. Click **Connect**. Your VIN and the gearbox module's numbers appear.
 4. Under **Your Car**, pick or type your model and engine.
-5. Click **Read TCM** and wait (about a minute). Don't unplug anything until it says it's done.
+5. Click **Read Modules** and wait (about three or four minutes). The cluster's display goes dark for a while and
+   comes back by itself. Don't unplug anything until it says it's done. Only the two-dial clusters are read: a later
+   digital (TFT) cluster is left alone.
 6. Click **Save Submission**. A zip file appears on your Desktop. Upload it on the submissions page (the program
    offers to open it for you): https://nordcarolina.com/nordicp3-submissions
 
@@ -30,7 +32,7 @@ If the read doesn't work, save the submission anyway: the module's numbers alone
 
 ## What a submission holds
 
-The TCM's memory (`tcm.bin`), a `submission.json` with the VIN, model year, model and engine you chose, the module
+The TCM's memory (`tcm.bin`), the cluster's (`dim.bin`, `dim.eeprom.bin`), a `submission.json` with the VIN, model year, model and engine you chose, the module
 numbers read from the ECM, TCM and CEM and the image's checksums, and the program's log. It holds your VIN, so send
 it only through the submissions page.
 
