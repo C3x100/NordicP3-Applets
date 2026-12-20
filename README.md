@@ -41,7 +41,7 @@ it only through the submissions page.
 [**Which modules and software numbers NordicP3 knows**](https://modules.nordcarolina.com/), with the
 features it offers for each, coloured by how far they've been tested: green tested and working in a car, orange lightly
 tested (on the bench, or in one or two cars), red untested. There's a page for the gearbox (TCM), the engine (ECM)
-and the instrument cluster (DIM), and each is searchable. The pages (`index.html`, `tcm.html`, `ecm.html`, `dim.html`)
+and the instrument cluster (DIM), and each is searchable. The pages are in the `web/` folder and
 are updated with every release.
 
 ## Updates
