@@ -6,7 +6,7 @@ added to NordicP3. **It only reads: nothing in the car is changed.** It has no w
 
 ## Download
 
-[**NordicP3-TcmDump.exe**](https://github.com/C3x100/NordicP3-TCM-Applet/raw/main/NordicP3-TcmDump.exe) (about 65 MB).
+[**NordicP3-TcmDump.exe**](https://github.com/C3x100/NordicP3-Applets/raw/main/NordicP3-TcmDump.exe) (about 65 MB).
 It's one self-contained file: no install, nothing else to download. The version shows in the window's header.
 
 ## You need
@@ -36,7 +36,7 @@ it only through the submissions page.
 
 ## Supported modules
 
-[**Which modules and software numbers NordicP3 knows**](https://c3x100.github.io/NordicP3-TCM-Applet/), with the
+[**Which modules and software numbers NordicP3 knows**](https://c3x100.github.io/NordicP3-Applets/), with the
 features it offers for each, coloured by how far they've been tested: green tested and working in a car, orange lightly
 tested (on the bench, or in one or two cars), red untested. There's a page for the gearbox (TCM), the engine (ECM)
 and the instrument cluster (DIM), and each is searchable. The pages (`index.html`, `tcm.html`, `ecm.html`, `dim.html`)
