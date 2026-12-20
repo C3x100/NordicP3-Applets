@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NordicP3: Engine (ECM)</title>
+<style>
+  :root { --bg:#000; --panel:#111; --line:#262626; --text:#e8e8e8; --muted:#9a9a9a; --accent:#D4F53C;
+          --car:#4ADE80; --limited:#FFB020; --untested:#FF6B6B; --none:#6b6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+  a { color:var(--accent); }
+  nav { margin-bottom:18px; font-size:14px; }
+  nav a { margin-right:16px; text-decoration:none; }
+  nav a.here { color:var(--text); font-weight:600; }
+  h1 { margin:0 0 4px; font-size:26px; }
+  .intro, .meta { color:var(--muted); margin:0 0 14px; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 18px; margin:14px 0 18px; font-size:14px; }
+  .legend span { display:inline-flex; align-items:center; gap:7px; }
+  .dot { width:11px; height:11px; border-radius:50%; display:inline-block; flex:none; }
+  .car { background:var(--car); } .limited { background:var(--limited); } .untested { background:var(--untested); } .none { background:var(--none); }
+  .tools { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  input, select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 11px; font:inherit; }
+  input[type=search] { flex:1 1 260px; }
+  input:focus, select:focus { outline:none; border-color:var(--accent); }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:13px; color:var(--muted); font-weight:600; padding:8px 10px; border-bottom:1px solid var(--line); }
+  td { padding:10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr.row { cursor:pointer; }
+  tr.row:hover td { background:#0b0b0b; }
+  tr.row.open td { background:#0f0f0f; border-bottom-color:transparent; }
+  .num { font-family:Consolas, monospace; white-space:nowrap; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:2px 9px; border-radius:999px; font-size:13px; border:1px solid var(--line); background:var(--panel); white-space:nowrap; }
+  .dev { color:var(--muted); font-size:13px; }
+  tr.detail td { background:#0f0f0f; padding:4px 10px 18px 26px; }
+  .detail h3 { margin:12px 0 6px; font-size:14px; color:var(--muted); font-weight:600; }
+  .feat { margin:6px 0 10px; }
+  .feat b { display:block; margin-bottom:4px; }
+  .choice { display:flex; gap:8px; align-items:baseline; margin:3px 0 3px 4px; }
+  .choice .dot { position:relative; top:1px; }
+  .lvl { font-size:12px; color:var(--muted); white-space:nowrap; }
+  .rel { font-size:14px; color:var(--muted); }
+  .rel .num { color:var(--text); }
+  .cando { font-size:14px; }
+  .yes { color:var(--car); } .no { color:var(--muted); }
+  .glossary { margin-top:34px; border-top:1px solid var(--line); padding-top:14px; }
+  .glossary dt { font-weight:600; margin-top:10px; } .glossary dd { margin:2px 0 0; color:var(--muted); }
+  .empty { color:var(--muted); padding:20px 10px; }
+  @media (max-width:700px) { .hide-sm { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <nav id="nav"></nav>
+  <h1>Engine (ECM)</h1>
+  <p class="intro" id="intro"></p>
+  <div class="legend">
+    <span><i class="dot car"></i>Tested and working in a car</span>
+    <span><i class="dot limited"></i>Lightly tested: bench, or one or two cars</span>
+    <span><i class="dot untested"></i>Untested</span>
+    <span><i class="dot none"></i>Known, no features yet</span>
+  </div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search a software number, car or feature" autocomplete="off">
+    <select id="fam"><option value="">All families</option></select>
+    <select id="lvl">
+      <option value="">All</option>
+      <option value="car">Has a car-tested feature</option>
+      <option value="any">Has features</option>
+      <option value="none">No features yet</option>
+    </select>
+  </div>
+  <table>
+    <thead><tr><th>Software</th><th>Seen in</th><th class="hide-sm">Family</th><th>Features</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>Nothing matches.</p>
+  <div class="glossary" id="glossary"></div>
+  <p class="meta" id="meta"></p>
+</main>
+<script id="data" type="application/json">{"module":"ECM","title":"Engine (ECM)","intro":"Engine modules, by software number (F1A5).","generated":"2026-12-20","appVersion":"0.230","companionVersion":"0.42","families":[{"id":"ecm-denso-b6324s","name":"Denso ECM, 3.2 B6324S","read":false,"write":false},{"id":"ecm-denso-ag9n","name":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","read":false,"write":false}],"rows":[{"number":"1410_3007_042_07w09D3_EU","cars":["2007 S80 V8 4.4 AWD"],"year":2007,"family":"","familyId":"","source":"Owner\u0027s TCM Dump submission","features":[],"related":[{"number":"30774989 AA","role":"Part number","dids":"F1A2"},{"number":"30743217 AA","role":"Part number","dids":"F1A4, F1B0"},{"number":"30743868 AA","role":"Part number","dids":"F1A6"},{"number":"30743218 AA","role":"Bootloader","dids":"F1AF"},{"number":"6G9N-12A650-FB","role":"Hardware","dids":"F191, F180"}],"best":"none"},{"number":"31219587 AA","cars":["2007 S80 V8 4.4 AWD"],"year":2007,"family":"","familyId":"","source":"Owner\u0027s TCM Dump submission","features":[],"related":[{"number":"30774989 AA","role":"Part number","dids":"F1A2"},{"number":"30743217 AA","role":"Part number","dids":"F1A4, F1B0"},{"number":"30743868 AA","role":"Part number","dids":"F1A6"},{"number":"30743218 AA","role":"Bootloader","dids":"F1AF"},{"number":"6G9N-12A650-FB","role":"Hardware","dids":"F191, F180"}],"best":"none"},{"number":"31331981 AA","cars":["2008 S80 2.5T FWD"],"year":2008,"family":"","familyId":"","source":"Owner\u0027s TCM Dump submission","features":[],"related":[{"number":"6G9N-12B684-AA","role":"Hardware","dids":"F191"},{"number":"31286049 AA","role":"Part number","dids":"F1A2"},{"number":"30743338 AA","role":"Bootloader","dids":"F1A4, F1AF, F1B0"},{"number":"30788922 AA","role":"Part number","dids":"F1A6"}],"best":"none"},{"number":"31342143 AA","cars":["2008 XC70 3.2 (B6324S)"],"year":2008,"family":"Denso ECM, 3.2 B6324S","familyId":"ecm-denso-b6324s","source":"Read by NordicP3","features":[{"name":"Offroad / Racetrack Use Only Tune","choices":[{"label":"On","level":"untested","text":"the rear oxygen-sensor, catalyst-efficiency and associated emissions diagnostics switched off (the catalyst-delete pairing)"}]},{"name":"Stage 1","choices":[{"label":"On","level":"untested","text":"more ignition at load, a stronger pedal request, a lower torque model, and the diagnostics off"}]}],"related":[{"number":"7G9N-14C568-AB","role":"Hardware","dids":"F191"},{"number":"30788269 AA","role":"Part number","dids":"F1B0"},{"number":"31286401 AA","role":"Part number","dids":"F1A2"},{"number":"30729422 AA","role":"Part number","dids":"F1A6"},{"number":"30788270 AA","role":"Bootloader","dids":"F1AF"},{"number":"6G9N-14C573-AC","role":"Bootloader","dids":"F180"},{"number":"MB279700-9391","role":"Label","dids":""}],"best":"untested"},{"number":"4A10_036_10w48_Y381_US_A","cars":["2008 XC70 3.2 (B6324S)"],"year":2008,"family":"Denso ECM, 3.2 B6324S","familyId":"ecm-denso-b6324s","source":"Read by NordicP3","features":[],"related":[{"number":"7G9N-14C568-AB","role":"Hardware","dids":"F191"},{"number":"30788269 AA","role":"Part number","dids":"F1B0"},{"number":"31286401 AA","role":"Part number","dids":"F1A2"},{"number":"30729422 AA","role":"Part number","dids":"F1A6"},{"number":"30788270 AA","role":"Bootloader","dids":"F1AF"},{"number":"6G9N-14C573-AC","role":"Bootloader","dids":"F180"},{"number":"MB279700-9391","role":"Label","dids":""}],"best":"none"},{"number":"1710_AT09_131_10w50_US_F","cars":["2010 V70"],"year":2010,"family":"Denso ECM, 3.2 B6324S","familyId":"ecm-denso-b6324s","source":"Read by NordicP3","features":[],"related":[{"number":"9G9N-14C568-GA","role":"Hardware","dids":"F191"},{"number":"31269127 AC","role":"Part number","dids":"F1A2"},{"number":"30788992 AA","role":"Part number","dids":"F1A4, F1B0"},{"number":"30788270 AA","role":"Bootloader","dids":"F1AF"},{"number":"6G9N-14C573-AC","role":"Bootloader","dids":"F180"}],"best":"none"},{"number":"31342241 AA","cars":["2010 V70"],"year":2010,"family":"Denso ECM, 3.2 B6324S","familyId":"ecm-denso-b6324s","source":"Read by NordicP3","features":[],"related":[{"number":"9G9N-14C568-GA","role":"Hardware","dids":"F191"},{"number":"31269127 AC","role":"Part number","dids":"F1A2"},{"number":"30788992 AA","role":"Part number","dids":"F1A4, F1B0"},{"number":"30788270 AA","role":"Bootloader","dids":"F1AF"},{"number":"6G9N-14C573-AC","role":"Bootloader","dids":"F180"}],"best":"none"},{"number":"31331851 AC","cars":["2011 XC60 T6 AWD"],"year":2011,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[],"related":[],"best":"none"},{"number":"31331980 AA","cars":["2011 S60 T6 (before a software update)"],"year":2011,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[],"related":[],"best":"none"},{"number":"31441795 AB","cars":["2011 S80 T6"],"year":2011,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[],"related":[],"best":"none"},{"number":"31441825 AB","cars":["2011 S60 T6"],"year":2011,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[{"name":"Polestar Performance","choices":[{"label":"On","level":"untested","text":"Polestar\u0027s own optimisation for this software, as Polestar shipped it"}]}],"related":[],"best":"untested"},{"number":"SI6T_1A10_131_10w38_Y283_Y352_US","cars":["2011 S60 T6 (before a software update)"],"year":2011,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Research","features":[],"related":[],"best":"none"},{"number":"SI6T_1D10_145_Y283_352_US_AUT","cars":["2011 S60 T6"],"year":2011,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Research","features":[],"related":[],"best":"none"},{"number":"SI6T_2B10_009_10w38D4_Y413_US","cars":["2011 XC60 T6 AWD"],"year":2011,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[],"related":[],"best":"none"},{"number":"SI6T_2D10_035_US_AUT","cars":["2011 S80 T6"],"year":2011,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Research","features":[],"related":[],"best":"none"},{"number":"31380730 AA","cars":["2012 S60 T6 3.0"],"year":2012,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Owner\u0027s TCM Dump submission","features":[],"related":[{"number":"31312569 AB","role":"Bootloader","dids":"F1AF"}],"best":"none"},{"number":"31441754 AA","cars":["2012 XC60 3.2 (B6324S5)"],"year":2012,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[],"related":[{"number":"31272618 AC","role":"Part number","dids":"F1A2"},{"number":"31361560","role":"Part number","dids":""}],"best":"none"},{"number":"31441781 AB","cars":["2012 XC70 T6 3.0"],"year":2012,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Owner\u0027s TCM Dump submission","features":[],"related":[{"number":"AG9N-14C568-AC","role":"Hardware","dids":"F191"},{"number":"AG9N-14C573-AB","role":"Bootloader","dids":"F180"},{"number":"31272917 AD","role":"Part number","dids":"F1A2"},{"number":"31312569 AB","role":"Bootloader","dids":"F1AF"},{"number":"31286154 AC","role":"Part number","dids":"F1A4, F1B0"}],"best":"none"},{"number":"31669165 AA","cars":["2012 V70 D3/D4 (diesel)"],"year":2012,"family":"","familyId":"","source":"Owner\u0027s TCM Dump submission","features":[],"related":[{"number":"31355478 AB","role":"Other","dids":""},{"number":"31321233 AA","role":"Part number","dids":"F1A2"},{"number":"31336983 AA","role":"Part number","dids":"F1A4"},{"number":"31336984 AA","role":"Bootloader","dids":"F1AF"}],"best":"none"},{"number":"3E10_033_Y283_352_US_AUT_PS","cars":["2012 S60 T6 3.0"],"year":2012,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Owner\u0027s TCM Dump submission","features":[],"related":[{"number":"31312569 AB","role":"Bootloader","dids":"F1AF"}],"best":"none"},{"number":"3E10_036_Y381_US_AUT","cars":["2012 XC70 T6 3.0"],"year":2012,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Owner\u0027s TCM Dump submission","features":[],"related":[{"number":"AG9N-14C568-AC","role":"Hardware","dids":"F191"},{"number":"AG9N-14C573-AB","role":"Bootloader","dids":"F180"},{"number":"31272917 AD","role":"Part number","dids":"F1A2"},{"number":"31312569 AB","role":"Bootloader","dids":"F1AF"},{"number":"31286154 AC","role":"Part number","dids":"F1A4, F1B0"}],"best":"none"},{"number":"SI6_3C10_022_14w45_Y413_US_FWD","cars":["2012 XC60 3.2 (B6324S5)"],"year":2012,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[],"related":[{"number":"31272618 AC","role":"Part number","dids":"F1A2"},{"number":"31361560","role":"Part number","dids":""}],"best":"none"},{"number":"31431993 AA","cars":["2013 XC60 3.2 AWD (B6324S5)"],"year":2013,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[],"related":[{"number":"31272618 AC","role":"Part number","dids":"F1A2"},{"number":"31361560","role":"Part number","dids":""}],"best":"none"},{"number":"31441753 AA","cars":["2013 XC70 3.2"],"year":2013,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Owner\u0027s TCM Dump submission","features":[],"related":[{"number":"31272618 AC","role":"Part number","dids":"F1A2"},{"number":"AG9N-14C568-AC","role":"Hardware","dids":"F191"},{"number":"AG9N-14C573-AB","role":"Bootloader","dids":"F180"},{"number":"31312569 AB","role":"Bootloader","dids":"F1AF"},{"number":"31286154 AC","role":"Part number","dids":"F1A4, F1B0"}],"best":"none"},{"number":"31441755 AA","cars":["2013 XC60 3.2 AWD"],"year":2013,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[],"related":[],"best":"none"},{"number":"SI6_3C10_022_14w45_Y381_US_AWD","cars":["2013 XC70 3.2"],"year":2013,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Owner\u0027s TCM Dump submission","features":[],"related":[{"number":"31272618 AC","role":"Part number","dids":"F1A2"},{"number":"AG9N-14C568-AC","role":"Hardware","dids":"F191"},{"number":"AG9N-14C573-AB","role":"Bootloader","dids":"F180"},{"number":"31312569 AB","role":"Bootloader","dids":"F1AF"},{"number":"31286154 AC","role":"Part number","dids":"F1A4, F1B0"}],"best":"none"},{"number":"SI6_3C10_022_14w45_Y413_US_AWD","cars":["2013 XC60 3.2 AWD"],"year":2013,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Research","features":[],"related":[],"best":"none"},{"number":"SI6_NA_13A200_022_Y413_US_AWD_C","cars":["2013 XC60 3.2 AWD (B6324S5)"],"year":2013,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[],"related":[{"number":"31272618 AC","role":"Part number","dids":"F1A2"},{"number":"31361560","role":"Part number","dids":""}],"best":"none"},{"number":"31441002 AA","cars":["2015 XC60 T6"],"year":2015,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Read by NordicP3","features":[],"related":[],"best":"none"},{"number":"SI6T_13A200_030_Y413_US","cars":["2015 XC60 T6"],"year":2015,"family":"Denso ECM, AG9N hardware (2011-2013 3.2 and T6)","familyId":"ecm-denso-ag9n","source":"Research","features":[],"related":[],"best":"none"}],"features":[{"name":"Offroad / Racetrack Use Only Tune","text":"the rear oxygen-sensor, catalyst-efficiency and associated emissions diagnostics switched off (the catalyst-delete pairing)"},{"name":"Polestar Performance","text":"Polestar\u0027s own optimisation for this software, as Polestar shipped it"},{"name":"Stage 1","text":"more ignition at load, a stronger pedal request, a lower torque model, and the diagnostics off"}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const LEVEL = { car:'Tested in a car', limited:'Lightly tested', untested:'Untested' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pages = [['index.html','All modules'],['tcm.html','Transmission'],['ecm.html','Engine'],['dim.html','Cluster']];
+document.getElementById('nav').innerHTML = pages.map(([f,t]) =>
+  `<a href="${f}"${f === location.pathname.split('/').pop() ? ' class="here"' : ''}>${t}</a>`).join('');
+document.getElementById('intro').textContent = D.intro;
+document.getElementById('meta').textContent = `Made from NordicP3's module catalog and feature files on ${D.generated}` +
+  (D.appVersion ? ` (NordicP3 ${D.appVersion}` + (D.companionVersion ? `, TCM Dump ${D.companionVersion})` : ')') : '') +
+  '. A car listed is where the number was seen, not every car it fits.';
+const fam = document.getElementById('fam');
+for (const f of D.families) if (D.rows.some(r => r.familyId === f.id)) fam.insertAdjacentHTML('beforeend', `<option value="${esc(f.id)}">${esc(f.name)}</option>`);
+const families = Object.fromEntries(D.families.map(f => [f.id, f]));
+const open = new Set();
+
+function bestOf(f) { const l = f.choices.map(c => c.level); return l.includes('car') ? 'car' : l.includes('limited') ? 'limited' : 'untested'; }
+
+function render() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const fv = fam.value, lv = document.getElementById('lvl').value;
+  const out = [];
+  for (const r of D.rows) {
+    if (fv && r.familyId !== fv) continue;
+    if (lv === 'car' && r.best !== 'car') continue;
+    if (lv === 'any' && r.features.length === 0) continue;
+    if (lv === 'none' && r.features.length > 0) continue;
+    const hay = [r.number, r.family, ...r.cars, ...r.features.map(f => f.name), ...r.related.map(x => x.number)].join(' ').toLowerCase();
+    if (q && !hay.includes(q) && !hay.replace(/\s/g, '').includes(q.replace(/\s/g, ''))) continue;
+    const chips = r.features.length
+      ? `<div class="chips">${r.features.map(f => `<span class="chip"><i class="dot ${bestOf(f)}"></i>${esc(f.name.split(' (')[0])}</span>`).join('')}</div>`
+      : '<span class="dev"><i class="dot none"></i> No features yet</span>';
+    const isOpen = open.has(r.number);
+    out.push(`<tr class="row${isOpen ? ' open' : ''}" data-n="${esc(r.number)}"><td class="num">${esc(r.number)}</td>` +
+      `<td>${r.cars.map(esc).join('<br>') || '<span class="dev">Not recorded</span>'}</td>` +
+      `<td class="hide-sm">${esc(r.family) || '<span class="dev">Not placed</span>'}</td><td>${chips}</td></tr>`);
+    if (isOpen) out.push(`<tr class="detail"><td colspan="4">${detail(r)}</td></tr>`);
+  }
+  document.getElementById('rows').innerHTML = out.join('');
+  document.getElementById('empty').hidden = out.length > 0;
+}
+
+function detail(r) {
+  let h = '';
+  if (r.features.length) {
+    h += '<h3>Features in NordicP3</h3>';
+    for (const f of r.features) {
+      h += `<div class="feat"><b>${esc(f.name)}</b>` + f.choices.map(c =>
+        `<div class="choice"><i class="dot ${c.level}"></i><span>${f.choices.length > 1 || c.label !== 'On' ? `<b style="display:inline">${esc(c.label)}</b>: ` : ''}${esc(c.text)}</span> <span class="lvl">${LEVEL[c.level]}</span></div>`).join('') + '</div>';
+    }
+  } else h += '<h3>Features in NordicP3</h3><p class="dev">None yet. Reads of more of these modules help: send yours in with the TCM Dump applet.</p>';
+  const fm = families[r.familyId];
+  if (fm) h += `<h3>What NordicP3 can do with this family</h3><p class="cando">Read: <span class="${fm.read ? 'yes' : 'no'}">${fm.read ? 'yes' : 'not yet'}</span>` +
+               ` &nbsp; Write: <span class="${fm.write ? 'yes' : 'no'}">${fm.write ? 'yes' : 'not yet'}</span></p>`;
+  if (r.related.length) h += '<h3>Other numbers read from the same car</h3><div class="rel">' +
+    r.related.map(x => `${esc(x.role)}: <span class="num">${esc(x.number)}</span>${x.dids ? ` (${esc(x.dids)})` : ''}`).join('<br>') + '</div>';
+  h += `<h3>Source</h3><div class="rel">${esc(r.source)}</div>`;
+  return h;
+}
+
+document.getElementById('rows').addEventListener('click', e => {
+  const tr = e.target.closest('tr.row'); if (!tr) return;
+  const n = tr.dataset.n; open.has(n) ? open.delete(n) : open.add(n); render();
+});
+for (const id of ['q', 'fam', 'lvl']) document.getElementById(id).addEventListener('input', render);
+document.getElementById('glossary').innerHTML = D.features.length
+  ? '<h3>What the features do</h3><dl>' + D.features.map(f => `<dt>${esc(f.name)}</dt><dd>${esc(f.text)}</dd>`).join('') + '</dl>' : '';
+render();
+</script>
+</body>
+</html>

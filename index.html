@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NordicP3: supported modules</title>
+<style>
+  :root { --bg:#000; --panel:#111; --line:#262626; --text:#e8e8e8; --muted:#9a9a9a; --accent:#D4F53C;
+          --car:#4ADE80; --limited:#FFB020; --untested:#FF6B6B; --none:#6b6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  p { color:var(--muted); margin:0 0 18px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; }
+  a.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; color:var(--text); text-decoration:none; }
+  a.card:hover { border-color:var(--accent); }
+  .card h2 { margin:0 0 6px; font-size:18px; color:var(--accent); }
+  .card p { margin:0 0 12px; font-size:14px; }
+  .bar { display:flex; height:8px; border-radius:4px; overflow:hidden; background:var(--line); margin:8px 0; }
+  .counts { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--muted); }
+  .counts span { display:inline-flex; align-items:center; gap:6px; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .car { background:var(--car); } .limited { background:var(--limited); } .untested { background:var(--untested); } .none { background:var(--none); }
+  .meta { margin-top:26px; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>NordicP3 supported modules</h1>
+  <p>Every module software number NordicP3 knows, and the features it offers for each, coloured by how far they've been tested.
+     Pick a module to search its list. The TCM Dump applet in this repository reads your TCM so it can be added.</p>
+  <div class="cards" id="cards"></div>
+  <p class="meta" id="meta"></p>
+</main>
+<script id="data" type="application/json">{"generated":"2026-12-20","appVersion":"0.230","companionVersion":"0.42","modules":[{"file":"tcm.html","title":"Transmission (TCM)","intro":"Aisin TF-80SC automatic gearbox modules, by software number (the TCM\u0027s box code, F1A5).","count":26,"car":1,"limited":1,"untested":6,"none":18},{"file":"ecm.html","title":"Engine (ECM)","intro":"Engine modules, by software number (F1A5).","count":30,"car":0,"limited":0,"untested":2,"none":28},{"file":"dim.html","title":"Instrument cluster (DIM)","intro":"Driver information modules, by software number. Only NordicP3\u0027s own cluster features are listed; volvo-dim-patches\u0027 files are downloaded separately in NordicP3.","count":5,"car":0,"limited":2,"untested":0,"none":3}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('cards').innerHTML = D.modules.map(m => {
+  const seg = (k) => m.count ? `<i class="${k}" style="width:${100 * m[k] / m.count}%"></i>` : '';
+  return `<a class="card" href="${m.file}"><h2>${esc(m.title)}</h2><p>${esc(m.intro)}</p>` +
+    `<div class="bar">${seg('car')}${seg('limited')}${seg('untested')}${seg('none')}</div>` +
+    `<div class="counts"><span>${m.count} software numbers</span>` +
+    `<span><i class="dot car"></i>${m.car} car-tested</span><span><i class="dot limited"></i>${m.limited} lightly tested</span>` +
+    `<span><i class="dot untested"></i>${m.untested} untested</span><span><i class="dot none"></i>${m.none} no features yet</span></div></a>`;
+}).join('');
+document.getElementById('meta').textContent = `Made from NordicP3's module catalog and feature files on ${D.generated}` +
+  (D.appVersion ? ` (NordicP3 ${D.appVersion}` + (D.companionVersion ? `, TCM Dump ${D.companionVersion})` : ')') : '') + '.';
+</script>
+</body>
+</html>

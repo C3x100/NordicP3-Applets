@@ -34,6 +34,14 @@ The TCM's memory (`tcm.bin`), a `submission.json` with the VIN, model year, mode
 numbers read from the ECM, TCM and CEM and the image's checksums, and the program's log. It holds your VIN, so send
 it only through the submissions page.
 
+## Supported modules
+
+[**Which modules and software numbers NordicP3 knows**](https://c3x100.github.io/NordicP3-TCM-Applet/), with the
+features it offers for each, coloured by how far they've been tested: green tested and working in a car, orange lightly
+tested (on the bench, or in one or two cars), red untested. There's a page for the gearbox (TCM), the engine (ECM)
+and the instrument cluster (DIM), and each is searchable. The pages (`index.html`, `tcm.html`, `ecm.html`, `dim.html`)
+are updated with every release.
+
 ## Updates
 
 The exe here is replaced whenever the program changes; the commit history says which version each one is.
