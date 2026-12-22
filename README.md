@@ -26,14 +26,17 @@ It's one self-contained file: no install, nothing else to download. The version 
 5. Click **Read Modules** and wait (about three or four minutes). The cluster's display goes dark for a while and
    comes back by itself. Don't unplug anything until it says it's done. Only the two-dial clusters are read: a later
    digital (TFT) cluster is left alone.
-6. Click **Save Submission**. A zip file appears on your Desktop. Upload it on the submissions page (the program
+6. Optional: click **Record CAN** and follow the steps it shows (press the brake, move the lever, roll the
+   thumbwheel), with the car parked the whole time. It takes about five minutes. It's still being tested, so it says
+   so before it starts, and you can skip it.
+7. Click **Save Submission**. A zip file appears on your Desktop. Upload it on the submissions page (the program
    offers to open it for you): https://nordcarolina.com/nordicp3-submissions
 
 If the read doesn't work, save the submission anyway: the module's numbers alone help.
 
 ## What a submission holds
 
-The TCM's memory (`tcm.bin`), the cluster's (`dim.bin`, `dim.eeprom.bin`), a `submission.json` with the VIN, model year, model and engine you chose, the module
+The TCM's memory (`tcm.bin`), the cluster's (`dim.bin`, `dim.eeprom.bin`), the CAN recording if you made one (`can.log`, `can.json`), a `submission.json` with the VIN, model year, model and engine you chose, the module
 numbers read from the ECM, TCM and CEM and the image's checksums, and the program's log. It holds your VIN, so send
 it only through the submissions page.
 
@@ -47,4 +50,5 @@ are updated with every release.
 
 ## Updates
 
-The exe here is replaced whenever the program changes; the commit history says which version each one is.
+Each new version is a [release](https://github.com/C3x100/NordicP3-Applets/releases), with notes on what changed. The
+download link above always gives the latest.
