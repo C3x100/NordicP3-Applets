@@ -34,7 +34,7 @@
   <div class="cards" id="cards"></div>
   <p class="meta" id="meta"></p>
 </main>
-<script id="data" type="application/json">{"generated":"2026-12-21","appVersion":"0.241","companionVersion":"0.48","modules":[{"file":"tcm.html","title":"Transmission (TCM)","intro":"Aisin TF-80SC automatic gearbox modules, by software number (the TCM\u0027s box code, F1A5).","count":27,"car":1,"limited":1,"untested":7,"none":18},{"file":"ecm.html","title":"Engine (ECM)","intro":"Engine modules, by software number (F1A5).","count":17,"car":0,"limited":0,"untested":2,"none":15},{"file":"dim.html","title":"Instrument cluster (DIM)","intro":"Driver information modules, by software number.","count":6,"car":0,"limited":2,"untested":2,"none":2}]}</script>
+<script id="data" type="application/json">{"generated":"2026-12-22","appVersion":"0.242","companionVersion":"0.48","modules":[{"file":"tcm.html","title":"Transmission (TCM)","intro":"Aisin TF-80SC automatic gearbox modules, by software number (the TCM\u0027s box code, F1A5).","count":27,"car":1,"limited":1,"untested":7,"none":18},{"file":"ecm.html","title":"Engine (ECM)","intro":"Engine modules, by software number (F1A5).","count":17,"car":0,"limited":0,"untested":2,"none":15},{"file":"dim.html","title":"Instrument cluster (DIM)","intro":"Driver information modules, by software number.","count":6,"car":0,"limited":2,"untested":2,"none":2}]}</script>
 <script>
 const D = JSON.parse(document.getElementById('data').textContent);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -47,7 +47,7 @@ document.getElementById('cards').innerHTML = D.modules.map(m => {
     `<span><i class="dot untested"></i>${m.untested} untested</span><span><i class="dot none"></i>${m.none} no features yet</span></div></a>`;
 }).join('');
 document.getElementById('meta').textContent = `Made from NordicP3's module catalog and feature files on ${D.generated}` +
-  (D.appVersion ? ` (NordicP3 ${D.appVersion}` + (D.companionVersion ? `, TCM Dump ${D.companionVersion})` : ')') : '') + '.';
+  (D.appVersion ? ` (NordicP3 ${D.appVersion}` + (D.companionVersion ? `, NordicP3 Companion ${D.companionVersion})` : ')') : '') + '.';
 </script>
 </body>
 </html>
