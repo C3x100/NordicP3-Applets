@@ -27,8 +27,8 @@ It's one self-contained file: no install, nothing else to download. The version 
    comes back by itself. Don't unplug anything until it says it's done. Only the two-dial clusters are read: a later
    digital (TFT) cluster is left alone.
 6. Optional: click **Record CAN** and follow the steps it shows (press the brake, move the lever, roll the
-   thumbwheel), with the car parked the whole time. It takes about five minutes. It's still being tested, so it says
-   so before it starts, and you can skip it.
+   thumbwheel), with the car parked the whole time. It takes about five minutes, and you can
+   skip it.
 7. Click **Save Submission**. A zip file appears on your Desktop. Upload it on the submissions page (the program
    offers to open it for you): https://nordcarolina.com/nordicp3-submissions
 
